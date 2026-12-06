@@ -9,7 +9,10 @@ function productName(brief: BrandBrief) {
 }
 
 function inferAudience(brief: BrandBrief, goal: string) {
-  const blob = `${brief.product} ${brief.extra ?? ""} ${goal}`.toLowerCase();
+  const blob = `${brief.product} ${brief.extra ?? ""} ${brief.business} ${goal}`.toLowerCase();
+  if (blob.includes("pair group") || blob.includes("friendship pairing")) {
+    return "Adults in America, Canada, Brazil, Korea, Nigeria, the UK and worldwide who want a genuine international friend";
+  }
   if (blob.includes("advisor") || blob.includes("coach") || blob.includes("chat")) {
     return "Adults who want private, one-to-one guidance without appearing in a public feed";
   }
@@ -73,6 +76,9 @@ export const studioCopyProvider: LlmProvider = {
   },
 
   async writeScript({ brief, analysis, goal, tone, language, presenterName }) {
+    if (brief.lockedScript) {
+      return { ...brief.lockedScript, language: language || brief.lockedScript.language };
+    }
     const name = productName(brief);
     const hook = hookFor(name, goal, brief);
     const mid = analysis.sellingPoints.slice(0, 3);

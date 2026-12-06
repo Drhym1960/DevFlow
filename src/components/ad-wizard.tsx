@@ -470,7 +470,7 @@ export function AdWizard({
             hint="Optional. Example: handsome clean-cut American man in a white suit, professional advice, composed gestures."
           />
           <Select label="Film length" value={form.durationSeconds} onChange={(e) => setForm({ ...form, durationSeconds: e.target.value })}>
-            {[12, 20, 24, 30, 36, 48].map((n) => (
+            {[12, 20, 24, 30, 36, 40, 48].map((n) => (
               <option key={n} value={String(n)}>
                 {n} seconds
               </option>

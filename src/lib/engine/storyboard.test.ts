@@ -32,4 +32,29 @@ describe("storyboard", () => {
     const moved = moveScene(scenes, scenes[0].id, 1);
     assert.equal(moved[1].id, scenes[0].id);
   });
+
+  it("uses Pair Group Worldwide stills, durations and exact captions", () => {
+    const scenes = planScenes(
+      {
+        headline: "PAIR GROUP WORLDWIDE",
+        voiceover: "Welcome",
+        beats: [
+          { id: "open-globe", line: "What if you could make a new friend anywhere in the world?", visual: "globe" },
+          { id: "title", line: "Welcome to Pair Group Worldwide", visual: "title" },
+          { id: "cta", line: "Join Pair Group Worldwide today!", visual: "lockup" },
+        ],
+        cta: "JOIN US TODAY!",
+        captions: "Welcome",
+        language: "en",
+        provider: "pair-group-worldwide",
+      },
+      8,
+      "Premium dark studio",
+    );
+    assert.equal(scenes[0].duration, 3.5);
+    assert.equal(scenes[1].duration, 8);
+    assert.match(scenes[0].stillPath ?? "", /card-globe/);
+    assert.equal(scenes[0].presenterPosition, "hidden");
+    assert.equal(scenes.at(-1)?.titleOverlay, "JOIN US TODAY!");
+  });
 });

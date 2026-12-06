@@ -75,10 +75,11 @@ export async function runPipeline(jobId: string) {
     });
 
     const presenter = project.presenter;
-    push(logs, "presenter", "Animating the presenter with the Yuna-style motion model");
+    const cinematic = Boolean(brief.campaign || brief.lockedScript || (brief.assetPaths?.length ?? 0) >= 4);
+    push(logs, "presenter", cinematic ? "Using cinematic campaign stills for this film" : "Animating the presenter with the Yuna-style motion model");
     await updateJob(jobId, { stage: "presenter", progress: 52, logs });
     let talkVideo: string | null = null;
-    const portrait = await resolvePresenterStill(presenter, logs, brief.directorPrompt);
+    const portrait = cinematic ? null : await resolvePresenterStill(presenter, logs, brief.directorPrompt);
     if (portrait && spoken.audioPath) {
       const audioPath = spoken.audioPath.startsWith("/") ? spoken.audioPath : storage().resolve(spoken.audioPath);
       const outPath = storage().resolve(`renders/${project.id}/talking.mp4`);

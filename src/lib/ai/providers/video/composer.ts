@@ -2,7 +2,7 @@ import { mkdir, rename, writeFile } from "fs/promises";
 import path from "path";
 import { spawn } from "child_process";
 import { PNG } from "pngjs";
-import type { ScenePlan, VideoComposer } from "@/lib/ai/ports";
+import type { RenderInput, ScenePlan, VideoComposer } from "@/lib/ai/ports";
 
 function run(cmd: string, args: string[]) {
   return new Promise<void>((resolve, reject) => {
@@ -105,16 +105,86 @@ function scenePng(scene: ScenePlan, width: number, height: number, colors: strin
   return PNG.sync.write(png);
 }
 
+function resolveStill(still: string) {
+  if (path.isAbsolute(still)) return still;
+  return path.resolve(still);
+}
+
+function srtStamp(seconds: number) {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${s.toFixed(3).padStart(6, "0")}`.replace(".", ",");
+}
+
+async function cinematicRender(input: RenderInput) {
+  const dir = path.join(input.outDir, input.projectId);
+  await mkdir(dir, { recursive: true });
+  const scenes = input.scenes.map((scene, i) => {
+    const still = scene.stillPath
+      ? resolveStill(scene.stillPath)
+      : input.assetPaths[i]
+        ? resolveStill(input.assetPaths[i])
+        : "";
+    return {
+      still,
+      duration: scene.duration,
+      ken: i % 2 === 0 ? "in" : i % 3 === 0 ? "left" : "out",
+      caption: scene.caption || scene.line,
+    };
+  }).filter((s) => s.still);
+  if (!scenes.length) throw new Error("no cinematic stills");
+
+  let t = 0;
+  const srt: string[] = [];
+  for (const [i, scene] of scenes.entries()) {
+    const start = t + 0.12;
+    const end = t + scene.duration - 0.2;
+    srt.push(`${i + 1}\n${srtStamp(start)} --> ${srtStamp(end)}\n${scene.caption}\n`);
+    t += scene.duration;
+  }
+  const srtPath = path.join(dir, "captions.srt");
+  await writeFile(srtPath, srt.join("\n"));
+  const manifestPath = path.join(dir, "manifest.json");
+  await writeFile(
+    manifestPath,
+    JSON.stringify({
+      width: input.width,
+      height: input.height,
+      fps: 25,
+      audio: input.audioPath || undefined,
+      subtitles: srtPath,
+      fontsdir: "/usr/share/fonts/truetype/macos",
+      scenes,
+    }),
+  );
+  const dest = path.join(dir, "ad.mp4");
+  await run("python3", [path.resolve("scripts/cinematic_promo.py"), manifestPath, dest]);
+  const duration = input.scenes.reduce((s, sc) => s + sc.duration, 0);
+  return { videoPath: dest, duration };
+}
+
+function hasCinematicStills(input: RenderInput) {
+  return input.scenes.some((s) => s.stillPath) || (input.assetPaths?.length ?? 0) >= 4;
+}
+
 export const ffmpegComposer: VideoComposer = {
   status: () => ({
     id: "ffmpeg-composer",
     kind: "video",
     label: "Studio ffmpeg compositor",
     configured: true,
-    notes: "Renders real MP4 scene sequences with presenter placement, product panels, captions and a generated music bed.",
+    notes: "Renders real MP4 scene sequences with presenter placement, product panels, captions and a generated music bed. Photoreal campaign stills use Ken Burns + subtitles.",
   }),
 
   async render(input) {
+    if (hasCinematicStills(input)) {
+      try {
+        return await cinematicRender(input);
+      } catch {
+        /* fall through to classic compositor */
+      }
+    }
     if (input.talkVideoPath) {
       const dest = path.join(input.outDir, input.projectId, "ad.mp4");
       await mkdir(path.dirname(dest), { recursive: true });

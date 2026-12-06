@@ -93,23 +93,25 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "No presenter is available in the library yet." }, { status: 500 });
   }
 
-  const assetPaths: string[] = [];
-  const productStill = await saveGeneratedImage(
-    `Photoreal vertical product still for an advertisement. ${film.product}. Clean premium studio lighting, no celebrity, no readable labels.`,
-    `uploads/${user.id}/${Date.now()}-idea-product.png`,
-  );
-  if (productStill) {
-    assetPaths.push(productStill);
-    await db.asset.create({
-      data: {
-        userId: user.id,
-        kind: "product",
-        filename: "idea-product.png",
-        path: productStill,
-        mime: "image/png",
-        label: film.business,
-      },
-    });
+  const assetPaths: string[] = [...(film.stillPaths ?? [])];
+  if (!assetPaths.length) {
+    const productStill = await saveGeneratedImage(
+      `Photoreal vertical product still for an advertisement. ${film.product}. Clean premium studio lighting, no celebrity, no readable labels.`,
+      `uploads/${user.id}/${Date.now()}-idea-product.png`,
+    );
+    if (productStill) {
+      assetPaths.push(productStill);
+      await db.asset.create({
+        data: {
+          userId: user.id,
+          kind: "product",
+          filename: "idea-product.png",
+          path: productStill,
+          mime: "image/png",
+          label: film.business,
+        },
+      });
+    }
   }
 
   const brief: BrandBrief = {
@@ -120,9 +122,11 @@ export async function POST(req: Request) {
     directorPrompt: film.directorPrompt || undefined,
     durationSeconds: film.durationSeconds,
     voiceId: film.voiceId,
-    colors: ["#0c0c14", "#d4a853", "#f4f1ea"],
+    colors: film.colors?.length ? film.colors : ["#0c0c14", "#d4a853", "#f4f1ea"],
     assetLabels: assetPaths.map((_, i) => `Generated product ${i + 1}`),
     assetPaths,
+    lockedScript: film.lockedScript,
+    campaign: film.campaign,
   };
 
   const project = await db.project.create({

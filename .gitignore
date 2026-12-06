@@ -12,3 +12,9 @@ prisma/dev.db
 prisma/dev.db-journal
 tsconfig.tsbuildinfo
 vendor
+public/campaigns/**/audio/pad-*.wav
+public/campaigns/**/audio/voice-list.txt
+public/campaigns/**/audio/voice.wav
+public/campaigns/**/manifest.json
+scripts/__pycache__/
+**/__pycache__/

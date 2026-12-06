@@ -1,6 +1,14 @@
-import { GOALS } from "@/lib/constants";
+import { FILM_LENGTHS, GOALS } from "@/lib/constants";
 import { inferPresenterFromPrompt } from "@/lib/presenters/motion-prompt";
 import { defaultVoiceId, findStudioVoice, studioVoiceForPresenter, type StudioVoice } from "@/lib/ai/providers/tts/voices";
+import {
+  isPairGroupIdea,
+  PAIR_GROUP_COLORS,
+  PAIR_GROUP_NAME,
+  PAIR_GROUP_SCRIPT,
+  PAIR_GROUP_STILLS,
+} from "@/lib/campaigns/pair-group-worldwide";
+import type { ScriptDraft } from "@/lib/ai/ports";
 
 export type FilmIdea = {
   idea: string;
@@ -21,16 +29,20 @@ export type FilmIdea = {
   wantsCustomModel: boolean;
   librarySlug: string;
   presenterName?: string;
+  lockedScript?: ScriptDraft;
+  stillPaths?: string[];
+  colors?: string[];
+  campaign?: string;
 };
 
 const LOOK_WORDS =
   /\b(man|woman|guy|girl|lady|gentleman|model|presenter|host|ambassador|handsome|beautiful woman|suit|dress|wearing|hair|clean.?cut|white suit)\b/i;
 
 export function inferDurationSeconds(text: string) {
-  const match = text.match(/(\d+)\s*(s|sec|secs|seconds?)\b/i);
-  const n = match ? Number(match[1]) : 20;
-  const allowed = [12, 20, 24, 30, 36, 48];
-  return allowed.reduce((best, cur) => (Math.abs(cur - n) < Math.abs(best - n) ? cur : best), 20);
+  const range = text.match(/(\d+)\s*[–\-]\s*(\d+)\s*-?\s*(s|sec|secs|seconds?)\b/i);
+  const match = range ?? text.match(/(\d+)\s*(s|sec|secs|seconds?)\b/i);
+  const n = match ? Number(range ? match[2] : match[1]) : 20;
+  return FILM_LENGTHS.reduce((best, cur) => (Math.abs(cur - n) < Math.abs(best - n) ? cur : best), 20);
 }
 
 export function inferVoiceFromIdea(text: string, gender: "male" | "female" | "unknown"): StudioVoice {
@@ -50,6 +62,7 @@ export function inferVoiceFromIdea(text: string, gender: "male" | "female" | "un
 
 function inferGoal(text: string) {
   const blob = text.toLowerCase();
+  if (/pair\s*group|facebook group|friendship pairing/.test(blob)) return "social";
   if (/\bfashion|beauty|runway|lookbook\b/.test(blob)) return "fashion";
   if (/\bapp|chat|software|coach\b/.test(blob)) return "app-promo";
   if (/\blaunch\b/.test(blob)) return "launch";
@@ -60,6 +73,7 @@ function inferGoal(text: string) {
 }
 
 function inferBusiness(text: string) {
+  if (isPairGroupIdea(text)) return PAIR_GROUP_NAME;
   const named = text.match(/\b(?:for|called|named)\s+([A-Z][\w]+(?:\s+[A-Z][\w]+)?)/);
   if (named?.[1]) return named[1];
   const first = text.split(/[.\n]/)[0]?.trim() ?? text;
@@ -80,6 +94,31 @@ function inferLibrarySlug(gender: "male" | "female", text: string) {
 
 export function expandIdea(idea: string, options?: { voiceId?: string }): FilmIdea {
   const text = idea.trim();
+  if (isPairGroupIdea(text)) {
+    const voice = options?.voiceId ? findStudioVoice(options.voiceId) ?? inferVoiceFromIdea(text, "female") : inferVoiceFromIdea("bright female voice energetic", "female");
+    return {
+      idea: text,
+      business: PAIR_GROUP_NAME,
+      product: "International friendship pairing programme and Facebook community",
+      extra: text,
+      directorPrompt: text,
+      durationSeconds: 40,
+      goal: "social",
+      format: "landscape",
+      tone: "Energetic",
+      language: "en",
+      music: "upbeat-social",
+      voiceId: voice.id,
+      voice,
+      gender: "female",
+      wantsCustomModel: false,
+      librarySlug: "yuna-han",
+      lockedScript: PAIR_GROUP_SCRIPT,
+      stillPaths: PAIR_GROUP_STILLS,
+      colors: PAIR_GROUP_COLORS,
+      campaign: "pair-group-worldwide",
+    };
+  }
   const inferred = inferPresenterFromPrompt(text);
   const pickedVoice = options?.voiceId ? findStudioVoice(options.voiceId) : undefined;
   const gender: "male" | "female" =
@@ -96,7 +135,7 @@ export function expandIdea(idea: string, options?: { voiceId?: string }): FilmId
     directorPrompt: wantsCustomModel ? text : inferred.gender === "unknown" ? "" : text,
     durationSeconds: inferDurationSeconds(text),
     goal: inferGoal(text),
-    format: /\b(youtube|landscape|16:?9)\b/i.test(text) ? "landscape" : "vertical",
+    format: /\b(youtube|landscape|16:?9|facebook)\b/i.test(text) ? "landscape" : "vertical",
     tone: /\bluxury\b/i.test(text) ? "Luxury" : /\benergetic|sales\b/i.test(text) ? "Energetic" : "Professional",
     language: "en",
     music: /\bfashion|luxury\b/i.test(text) ? "luxury-pulse" : "cinematic-warm",
