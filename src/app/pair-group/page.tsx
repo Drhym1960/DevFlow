@@ -22,20 +22,21 @@ export default function PairGroupPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 pb-24 pt-6">
-        <p className="text-xs uppercase tracking-[0.32em] text-[#D4AF37]">Facebook · 16:9 · 40 seconds</p>
+        <p className="text-xs uppercase tracking-[0.32em] text-[#D4AF37]">Facebook · 16:9 · 40 seconds · talking presenter</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1.08] md:text-6xl">
           One world. Different people. Meaningful connections.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-mist-300">
-          A cinematic invitation to join Pair Group Worldwide and take part in the international friendship pairing
-          programme — upload your picture, get paired by the admin, then chat and make friends.
+          She delivers the full locked voice-over on camera — mouth, blinks and welcome/CTA gesture timed to every
+          line — while the gold-and-blue story plays beside her. Upload your picture, get paired by the admin, then
+          chat and make friends.
         </p>
 
         <div className="mt-10 overflow-hidden rounded-[28px] border border-[#D4AF37]/30 bg-black shadow-[0_0_80px_rgba(212,175,55,0.12)]">
           <video
             className="aspect-video w-full"
-            src="/demos/pair-group-worldwide.mp4"
-            poster="/campaigns/pair-group-worldwide/card-title.png"
+            src="/demos/pair-group-worldwide-talking.mp4"
+            poster="/campaigns/pair-group-worldwide/talking-poster.jpg"
             controls
             playsInline
             preload="metadata"
@@ -64,8 +65,11 @@ export default function PairGroupPage() {
             pair you.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
+            <a href="/demos/pair-group-worldwide-talking.mp4" download>
+              <Button>Download the talking MP4</Button>
+            </a>
             <a href="/demos/pair-group-worldwide.mp4" download>
-              <Button>Download the MP4</Button>
+              <Button variant="ghost">Cinematic cut</Button>
             </a>
             <Link href="/">
               <Button variant="ghost">Back to the studio</Button>

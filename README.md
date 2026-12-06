@@ -54,8 +54,10 @@ Missing vendor keys never invent a completed third-party generation. The Account
 A 40-second 16:9 Facebook promo is on the studio:
 
 - Watch: [/pair-group](/pair-group)
-- Download: `/demos/pair-group-worldwide.mp4`
-- Re-render: `python3 scripts/render_pair_group_worldwide.py`
+- Talking presenter: `/demos/pair-group-worldwide-talking.mp4`
+- Cinematic cut: `/demos/pair-group-worldwide.mp4`
+- Re-render talking: `python3 scripts/talking_pair_group.py`
+- Re-render cinematic: `python3 scripts/render_pair_group_worldwide.py`
 
 Writing “PAIR GROUP WORLDWIDE” in the studio idea box locks the exact voice-over, 40-second landscape format, gold-and-blue stills, and captions.
 
