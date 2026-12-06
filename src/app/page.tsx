@@ -72,14 +72,14 @@ export default async function LandingPage() {
         <p className="text-xs uppercase tracking-[0.32em] text-gold-400">Latest studio film</p>
         <h2 className="mt-3 max-w-3xl font-display text-4xl">PAIR GROUP WORLDWIDE</h2>
         <p className="mt-4 max-w-2xl text-mist-300">
-          A 40-second 16:9 Facebook promo with an on-camera presenter whose mouth is locked to the voice-over —
-          upload your picture, get paired by the admin, chat and make friends.
+          Upload a photo and the studio performs it like Yuna Han: walk, turn, point, smile, lookbook stills. This
+          40-second 9:16 cut is Pair Group Worldwide on that same demonstration language.
         </p>
-        <div className="mt-8 overflow-hidden rounded-[32px] border border-gold-400/20 bg-ink-950">
+        <div className="mx-auto mt-8 max-w-sm overflow-hidden rounded-[32px] border border-gold-400/20 bg-ink-950">
           <video
-            className="aspect-video w-full"
-            src="/demos/pair-group-worldwide-talking.mp4"
-            poster="/campaigns/pair-group-worldwide/talking-poster.jpg"
+            className="aspect-[9/16] w-full"
+            src="/demos/pair-group-worldwide-yuna.mp4"
+            poster="/campaigns/pair-group-worldwide/yuna-poster.jpg"
             controls
             playsInline
             preload="metadata"

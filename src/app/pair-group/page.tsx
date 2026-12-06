@@ -22,21 +22,20 @@ export default function PairGroupPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 pb-24 pt-6">
-        <p className="text-xs uppercase tracking-[0.32em] text-[#D4AF37]">Facebook · 16:9 · 40 seconds · talking presenter</p>
+        <p className="text-xs uppercase tracking-[0.32em] text-[#D4AF37]">Studio performance · 9:16 · 40 seconds</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1.08] md:text-6xl">
           One world. Different people. Meaningful connections.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-mist-300">
-          She delivers the full locked voice-over on camera — mouth, blinks and welcome/CTA gesture timed to every
-          line — while the gold-and-blue story plays beside her. Upload your picture, get paired by the admin, then
-          chat and make friends.
+          Same Yuna Han demonstration language — walk, turn, point, smile, lookbook stills, gold captions — performed
+          by the uploaded presenter on the locked Pair Group Worldwide voice-over.
         </p>
 
-        <div className="mt-10 overflow-hidden rounded-[28px] border border-[#D4AF37]/30 bg-black shadow-[0_0_80px_rgba(212,175,55,0.12)]">
+        <div className="mx-auto mt-10 max-w-sm overflow-hidden rounded-[28px] border border-[#D4AF37]/30 bg-black shadow-[0_0_80px_rgba(212,175,55,0.12)]">
           <video
-            className="aspect-video w-full"
-            src="/demos/pair-group-worldwide-talking.mp4"
-            poster="/campaigns/pair-group-worldwide/talking-poster.jpg"
+            className="aspect-[9/16] w-full"
+            src="/demos/pair-group-worldwide-yuna.mp4"
+            poster="/campaigns/pair-group-worldwide/yuna-poster.jpg"
             controls
             playsInline
             preload="metadata"
@@ -65,8 +64,11 @@ export default function PairGroupPage() {
             pair you.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
+            <a href="/demos/pair-group-worldwide-yuna.mp4" download>
+              <Button>Download the Yuna-style MP4</Button>
+            </a>
             <a href="/demos/pair-group-worldwide-talking.mp4" download>
-              <Button>Download the talking MP4</Button>
+              <Button variant="ghost">16:9 talking cut</Button>
             </a>
             <a href="/demos/pair-group-worldwide.mp4" download>
               <Button variant="ghost">Cinematic cut</Button>

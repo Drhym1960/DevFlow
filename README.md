@@ -51,11 +51,13 @@ Missing vendor keys never invent a completed third-party generation. The Account
 
 ## Pair Group Worldwide
 
-A 40-second 16:9 Facebook promo is on the studio:
+A 40-second Pair Group Worldwide promo is on the studio:
 
 - Watch: [/pair-group](/pair-group)
-- Talking presenter: `/demos/pair-group-worldwide-talking.mp4`
+- Yuna-style 9:16 performance: `/demos/pair-group-worldwide-yuna.mp4`
+- 16:9 talking presenter: `/demos/pair-group-worldwide-talking.mp4`
 - Cinematic cut: `/demos/pair-group-worldwide.mp4`
+- Re-render Yuna-style: `python3 scripts/yuna_pair_group.py`
 - Re-render talking: `python3 scripts/talking_pair_group.py`
 - Re-render cinematic: `python3 scripts/render_pair_group_worldwide.py`
 
