@@ -56,15 +56,34 @@ export default async function LandingPage() {
           the performance, and the film. Every model walks, turns, and talks with the mouth locked to those words.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/pair-group">
+            <Button>Watch Pair Group Worldwide</Button>
+          </Link>
           <Link href="/register">
-            <Button>Start a film</Button>
+            <Button variant="ghost">Start a film</Button>
           </Link>
           <Link href="/login">
             <Button variant="ghost">Enter the studio</Button>
           </Link>
-          <Link href="/listing-shots">
-            <Button variant="ghost">MysticTxt store shots</Button>
-          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-16">
+        <p className="text-xs uppercase tracking-[0.32em] text-gold-400">Latest studio film</p>
+        <h2 className="mt-3 max-w-3xl font-display text-4xl">PAIR GROUP WORLDWIDE</h2>
+        <p className="mt-4 max-w-2xl text-mist-300">
+          Upload a photo and the studio performs it like Yuna Han: walk, turn, point, smile, lookbook stills. This
+          40-second 9:16 cut is Pair Group Worldwide on that same demonstration language.
+        </p>
+        <div className="mx-auto mt-8 max-w-sm overflow-hidden rounded-[32px] border border-gold-400/20 bg-ink-950">
+          <video
+            className="aspect-[9/16] w-full"
+            src="/demos/pair-group-worldwide-yuna.mp4"
+            poster="/campaigns/pair-group-worldwide/yuna-poster.jpg"
+            controls
+            playsInline
+            preload="metadata"
+          />
         </div>
       </section>
 

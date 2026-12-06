@@ -4,6 +4,7 @@ import { studioCopyProvider } from "./providers/llm/studio-copy";
 import { studioTranslator } from "./providers/translate/studio";
 import { openaiTtsProvider } from "./providers/tts/openai";
 import { elevenLabsTtsProvider } from "./providers/tts/elevenlabs";
+import { localTtsProvider } from "./providers/tts/local";
 import { openaiImageProvider } from "./providers/image/openai";
 import { studioAvatarProvider } from "./providers/avatar/studio";
 import { studioLipSync } from "./providers/lipsync/studio";
@@ -21,7 +22,9 @@ export function translator() {
 }
 
 export function tts() {
-  return process.env.ELEVENLABS_API_KEY ? elevenLabsTtsProvider : openaiTtsProvider;
+  if (process.env.ELEVENLABS_API_KEY) return elevenLabsTtsProvider;
+  if (process.env.OPENAI_API_KEY) return openaiTtsProvider;
+  return localTtsProvider;
 }
 
 export function images() {
@@ -57,6 +60,7 @@ export function providerRoster(): ProviderStatus[] {
     studioTranslator.status(),
     openaiTtsProvider.status(),
     elevenLabsTtsProvider.status(),
+    localTtsProvider.status(),
     openaiImageProvider.status(),
     studioAvatarProvider.status(),
     studioLipSync.status(),

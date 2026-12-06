@@ -38,6 +38,21 @@ const templates = [
     scenePlan: JSON.stringify(["presenter-full", "presenter-left-product-right", "presenter-right-product-left", "logo-cta"]),
   },
   {
+    name: "International friendship",
+    category: "Lifestyle",
+    goal: "social",
+    description: "16:9 Facebook promo: globe, PAIR GROUP WORLDWIDE title, three pairing steps, multicultural close.",
+    format: "landscape",
+    scenePlan: JSON.stringify([
+      "lifestyle-presenter",
+      "logo-cta",
+      "floating-screens",
+      "presenter-left-product-right",
+      "presenter-right-product-left",
+      "logo-cta",
+    ]),
+  },
+  {
     name: "MysticTxt sample",
     category: "Apps & Software",
     goal: "app-promo",
@@ -111,6 +126,26 @@ async function main() {
   });
 
   const amara = await db.presenter.findUnique({ where: { slug: "amara-okonkwo" } });
+  const yuna = await db.presenter.findUnique({ where: { slug: "yuna-han" } });
+  await db.brandKit.upsert({
+    where: { id: "seed-pair-group-kit" },
+    update: {},
+    create: {
+      id: "seed-pair-group-kit",
+      userId: user.id,
+      name: "PAIR GROUP WORLDWIDE",
+      businessName: "PAIR GROUP WORLDWIDE",
+      productInfo:
+        "International friendship pairing programme. Upload your picture, get paired by the admin, chat and make friends across America, Canada, Brazil, Korea, Nigeria, the UK and the world.",
+      website: null,
+      colors: JSON.stringify(["#0B1C3A", "#D4AF37", "#F4F1EA"]),
+      fonts: JSON.stringify(["Cinzel", "Inter"]),
+      defaultCta: "JOIN US TODAY!",
+      preferredVoice: "bright-female",
+      preferredStyle: "Premium dark studio",
+      preferredPresenterId: yuna?.id,
+    },
+  });
   await db.brandKit.upsert({
     where: { id: "seed-mystictxt-kit" },
     update: {},

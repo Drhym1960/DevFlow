@@ -35,11 +35,17 @@ export function ScenePlayer({
   if (!scene) return null;
   const aspect = format === "vertical" ? "aspect-[9/16]" : format === "square" ? "aspect-square" : "aspect-video";
   const pos = scene.presenterPosition;
+  const stillSrc = scene.stillPath?.replace(/^public/, "") || null;
 
   return (
-    <div className={`glass relative mx-auto w-full max-w-xl overflow-hidden rounded-[28px] ${aspect} bg-ink-900`}>
-      <div className="absolute inset-0 bg-gradient-to-br from-ink-800 to-ink-950" />
-      {presenter && pos !== "hidden" ? (
+    <div className={`glass relative mx-auto w-full overflow-hidden rounded-[28px] ${format === "landscape" ? "max-w-4xl" : "max-w-xl"} ${aspect} bg-ink-900`}>
+      {stillSrc ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={stillSrc.startsWith("/") ? stillSrc : `/${stillSrc}`} alt={scene.visual} className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
+        <div className="absolute inset-0 bg-gradient-to-br from-ink-800 to-ink-950" />
+      )}
+      {presenter && pos !== "hidden" && !stillSrc ? (
         <div
           className={
             pos === "left"

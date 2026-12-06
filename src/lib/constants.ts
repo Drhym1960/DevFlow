@@ -27,9 +27,11 @@ export const GOALS = [
 
 export const FORMATS = [
   { id: "vertical", label: "Vertical 9:16", hint: "TikTok, Reels, Shorts", width: 1080, height: 1920 },
-  { id: "landscape", label: "Landscape 16:9", hint: "YouTube, websites, TV", width: 1920, height: 1080 },
+  { id: "landscape", label: "Landscape 16:9", hint: "YouTube, websites, Facebook", width: 1920, height: 1080 },
   { id: "square", label: "Square 1:1", hint: "Feed ads, ecommerce", width: 1080, height: 1080 },
 ] as const;
+
+export const FILM_LENGTHS = [12, 20, 24, 30, 36, 40, 48] as const;
 
 export const TONES = [
   "Professional",

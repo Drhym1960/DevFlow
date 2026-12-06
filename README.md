@@ -49,8 +49,23 @@ Providers live under `src/lib/ai` and are selected by environment configuration.
 
 Missing vendor keys never invent a completed third-party generation. The Account screen lists each provider and the variables it needs.
 
+## Pair Group Worldwide
+
+A 40-second Pair Group Worldwide promo is on the studio:
+
+- Watch: [/pair-group](/pair-group)
+- Yuna-style 9:16 performance: `/demos/pair-group-worldwide-yuna.mp4`
+- 16:9 talking presenter: `/demos/pair-group-worldwide-talking.mp4`
+- Cinematic cut: `/demos/pair-group-worldwide.mp4`
+- Re-render Yuna-style: `python3 scripts/yuna_pair_group.py`
+- Re-render talking: `python3 scripts/talking_pair_group.py`
+- Re-render cinematic: `python3 scripts/render_pair_group_worldwide.py`
+
+Writing “PAIR GROUP WORLDWIDE” in the studio idea box locks the exact voice-over, 40-second landscape format, gold-and-blue stills, and captions.
+
 ## Product surfaces
 
+- Pair Group Worldwide 16:9 Facebook promo (`/pair-group`)
 - Presenter Library by marketing category and region
 - Create My Presenter + My Presenters
 - Advertisement wizard: write an idea **or** pick a model and a voice, then script and render

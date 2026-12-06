@@ -7,6 +7,16 @@ export type ProviderStatus = {
   notes?: string;
 };
 
+export type ScriptDraft = {
+  headline: string;
+  voiceover: string;
+  beats: { id: string; line: string; visual: string }[];
+  cta: string;
+  captions: string;
+  language: string;
+  provider: string;
+};
+
 export type BrandBrief = {
   business: string;
   product: string;
@@ -20,6 +30,8 @@ export type BrandBrief = {
   idea?: string;
   voiceId?: string;
   assetPaths?: string[];
+  lockedScript?: ScriptDraft;
+  campaign?: string;
 };
 
 export type BrandAnalysis = {
@@ -30,16 +42,6 @@ export type BrandAnalysis = {
   tone: string;
   bestAssets: string[];
   callToAction: string;
-  provider: string;
-};
-
-export type ScriptDraft = {
-  headline: string;
-  voiceover: string;
-  beats: { id: string; line: string; visual: string }[];
-  cta: string;
-  captions: string;
-  language: string;
   provider: string;
 };
 
@@ -124,6 +126,8 @@ export type ScenePlan = {
   assetHint?: string;
   presenterPosition: "left" | "right" | "center" | "pip" | "hidden";
   background: string;
+  stillPath?: string;
+  titleOverlay?: string;
 };
 
 export type RenderInput = {

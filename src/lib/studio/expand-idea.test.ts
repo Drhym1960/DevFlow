@@ -29,6 +29,20 @@ describe("expand idea", () => {
   it("reads film length from loose wording", () => {
     assert.equal(inferDurationSeconds("make it 24 sec"), 24);
     assert.equal(inferDurationSeconds("about 28 seconds long"), 30);
+    assert.equal(inferDurationSeconds("a 30–40-second promotional video"), 40);
+  });
+
+  it("locks Pair Group Worldwide to a 40-second landscape Facebook film", () => {
+    const film = expandIdea(
+      "Create a professional, exciting 30–40-second promotional video for PAIR GROUP WORLDWIDE. 16:9 landscape format for Facebook.",
+    );
+    assert.equal(film.business, "PAIR GROUP WORLDWIDE");
+    assert.equal(film.format, "landscape");
+    assert.equal(film.durationSeconds, 40);
+    assert.equal(film.goal, "social");
+    assert.equal(film.lockedScript?.headline, "PAIR GROUP WORLDWIDE");
+    assert.match(film.lockedScript?.voiceover ?? "", /Join Pair Group Worldwide today/);
+    assert.equal(film.stillPaths?.length, 8);
   });
 
   it("maps a requested male voice from the sentence", () => {

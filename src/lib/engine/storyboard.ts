@@ -1,5 +1,5 @@
-import type { SceneLayout, ScenePlan } from "@/lib/ai/ports";
-import type { ScriptDraft } from "@/lib/ai/ports";
+import type { SceneLayout, ScenePlan, ScriptDraft } from "@/lib/ai/ports";
+import { PAIR_GROUP_BEATS } from "@/lib/campaigns/pair-group-worldwide";
 
 const LAYOUTS: SceneLayout[] = [
   "studio-presenter",
@@ -21,14 +21,16 @@ function positionFor(layout: SceneLayout): ScenePlan["presenterPosition"] {
 }
 
 export function planScenes(script: ScriptDraft, assetCount: number, studioStyle: string): ScenePlan[] {
+  const campaignBeats = script.provider === "pair-group-worldwide" ? PAIR_GROUP_BEATS : null;
   const beats = script.beats.length ? script.beats : [{ id: "open", line: script.voiceover, visual: "Presenter" }];
   return beats.map((beat, i) => {
+    const directed = campaignBeats?.find((b) => b.id === beat.id) ?? campaignBeats?.[i];
     let layout = LAYOUTS[Math.min(i, LAYOUTS.length - 1)];
     if (assetCount === 0 && (layout === "product-only" || layout === "floating-screens")) {
       layout = i % 2 === 0 ? "studio-presenter" : "lifestyle-presenter";
     }
     if (i === beats.length - 1) layout = "logo-cta";
-    const duration = i === 0 || i === beats.length - 1 ? 3.2 : 4;
+    const duration = directed?.duration ?? (i === 0 || i === beats.length - 1 ? 3.2 : 4);
     return {
       id: beat.id || `scene-${i + 1}`,
       layout,
@@ -37,8 +39,10 @@ export function planScenes(script: ScriptDraft, assetCount: number, studioStyle:
       caption: beat.line,
       visual: beat.visual,
       assetHint: assetCount ? `asset-${i % assetCount}` : undefined,
-      presenterPosition: positionFor(layout),
+      presenterPosition: directed ? "hidden" : positionFor(layout),
       background: studioStyle || "Premium dark studio",
+      stillPath: directed?.stillPath,
+      titleOverlay: directed?.titleOverlay,
     };
   });
 }

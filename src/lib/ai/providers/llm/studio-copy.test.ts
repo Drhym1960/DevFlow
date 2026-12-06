@@ -25,4 +25,39 @@ describe("studio copy engine", () => {
     assert.ok(script.beats.length >= 5);
     assert.equal(script.cta.length > 0, true);
   });
+
+  it("keeps a client-locked Pair Group Worldwide script word for word", async () => {
+    const locked = {
+      headline: "PAIR GROUP WORLDWIDE",
+      voiceover: "Welcome to Pair Group Worldwide, where strangers become friends and borders don't matter!",
+      beats: [{ id: "title", line: "Welcome to Pair Group Worldwide", visual: "3D lettering" }],
+      cta: "JOIN US TODAY!",
+      captions: "Welcome to Pair Group Worldwide",
+      language: "en",
+      provider: "pair-group-worldwide",
+    };
+    const script = await studioCopyProvider.writeScript({
+      brief: {
+        business: "PAIR GROUP WORLDWIDE",
+        product: "friendship pairing",
+        lockedScript: locked,
+      },
+      analysis: {
+        productSummary: "",
+        audience: "",
+        sellingPoints: [],
+        benefits: [],
+        tone: "Energetic",
+        bestAssets: [],
+        callToAction: "JOIN US TODAY!",
+        provider: "studio-copy",
+      },
+      goal: "social",
+      tone: "Energetic",
+      language: "en",
+      presenterName: "Yuna Han",
+    });
+    assert.equal(script.voiceover, locked.voiceover);
+    assert.equal(script.cta, "JOIN US TODAY!");
+  });
 });

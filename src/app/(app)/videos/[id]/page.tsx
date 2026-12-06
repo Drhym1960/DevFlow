@@ -36,9 +36,18 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
         <ScenePlayer scenes={scenes} presenter={project.presenter} brand={project.title} format={project.format} />
       ) : null}
       {video ? (
-        <a className="inline-block text-sm text-gold-300" href={`/api/media/${video.path}`}>
-          Download rendered MP4 ({video.width}×{video.height})
-        </a>
+        <div className="space-y-3">
+          <video
+            className="w-full overflow-hidden rounded-[28px] bg-black"
+            src={`/api/media/${video.path}`}
+            controls
+            playsInline
+            preload="metadata"
+          />
+          <a className="inline-block text-sm text-gold-300" href={`/api/media/${video.path}`}>
+            Download rendered MP4 ({video.width}×{video.height})
+          </a>
+        </div>
       ) : null}
     </div>
   );
